@@ -2,15 +2,20 @@
 <html>
     <head>
         <title>Recipes</title>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
-        <h1>List of Recipes</h1>
+        <h1>Recipes</h1>
         <% recipes.forEach((recipe) => { %>
             <h2><%= recipe.name %></h2>
+            <% if (recipe.vegetarian) { %>
+                <p>vegetarian</p>
+            <% } %>
+            <p>Number of ingredients: <%= recipe.ingredients.length %></p>
             <ul>
-                <li>eggs</li>
-                <li>butter</li>
-                <li>bread</li>
+                <% recipe.ingredients.forEach((ingredient) => { %>
+                    <li><%= ingredient %></li>
+                <% }) %>
             </ul>
         <% }) %>
     </body>

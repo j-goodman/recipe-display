@@ -12,24 +12,33 @@ app.get('/', (request, response) => {
 const recipes = [
     {
         name: "Egg and Toast",
-        ingredients: ['bread', 'butter', 'egg', 'salt', 'pepper']
+        ingredients: ['bread', 'butter', 'egg', 'salt', 'pepper'],
+        vegetarian: true
     },
     {
         name: "Pasta Primavera",
-        ingredients: ['pasta', 'olive oil', 'garlic', 'zucchini', 'cherry tomatoes', 'parmesan']
+        ingredients: ['pasta', 'olive oil', 'garlic', 'zucchini', 'cherry tomatoes', 'parmesan'],
+        vegetarian: true
     },
     {
         name: "Chicken Tacos",
-        ingredients: ['tortillas', 'chicken', 'onion', 'cilantro', 'lime', 'salsa']
+        ingredients: ['tortillas', 'chicken', 'onion', 'cilantro', 'lime', 'salsa'],
+        vegetarian: false
     },
     {
         name: "Berry Smoothie",
-        ingredients: ['strawberries', 'blueberries', 'banana', 'yogurt', 'honey']
+        ingredients: ['strawberries', 'blueberries', 'banana', 'yogurt', 'honey'],
+        vegetarian: true
     },
 ]
 
 app.get('/recipes', (request, response) => {
-    ejs.renderFile(templatePath, { recipes: recipes }, (error, html) => {
+    const vegOnly = request.query.vegOnly
+    let loadRecipes = recipes
+    if (vegOnly) {
+        loadRecipes = recipes.filter(recipe => recipe.vegetarian)
+    }
+    ejs.renderFile(templatePath, { recipes: loadRecipes }, (error, html) => {
         if (error) {
             response.status(500)
         } else {
