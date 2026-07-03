@@ -4,7 +4,14 @@
         <title>Recipes</title>
     </head>
     <body>
-        <h1>Recipes</h1>
-        <% recipes.forEach() %>
+        <h1>List of Recipes</h1>
+        <% recipes.forEach((recipe) => { %>
+            <h2><%= recipe.name %></h2>
+            <ul>
+                <li>eggs</li>
+                <li>butter</li>
+                <li>bread</li>
+            </ul>
+        <% }) %>
     </body>
 </html>
