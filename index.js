@@ -30,6 +30,11 @@ const recipes = [
         ingredients: ['strawberries', 'blueberries', 'banana', 'yogurt', 'honey'],
         vegetarian: true
     },
+    {
+        name: "Spaghetti and Meatballs",
+        ingredients: ['spaghetti', 'ground beef', 'breadcrumbs', 'egg', 'tomato sauce', 'garlic', 'onion'],
+        vegetarian: false
+    },
 ]
 
 app.get('/recipes', (request, response) => {
